@@ -8,7 +8,6 @@ interface FormData {
   phone: string;
   current_challenge: string;
   goal: string;
-  commitment_level: string;
 }
 
 export function LeadCaptureSection() {
@@ -21,11 +20,10 @@ export function LeadCaptureSection() {
     email: '',
     phone: '',
     current_challenge: '',
-    goal: '',
-    commitment_level: ''
+    goal: ''
   });
 
-  const totalSteps = 4;
+  const totalSteps = 3;
   const progress = (step / totalSteps) * 100;
 
   const commitmentOptions = [
@@ -68,8 +66,7 @@ export function LeadCaptureSection() {
           email: formData.email,
           phone: formData.phone || null,
           current_challenge: formData.current_challenge,
-          goal: formData.goal,
-          commitment_level: formData.commitment_level
+          goal: formData.goal
         }]);
 
       if (error) {
@@ -97,8 +94,6 @@ export function LeadCaptureSection() {
         return formData.email.trim().length > 0 && formData.email.includes('@');
       case 3:
         return formData.current_challenge.trim().length > 0 && formData.goal.trim().length > 0;
-      case 4:
-        return formData.commitment_level.length > 0;
       default:
         return false;
     }
@@ -232,7 +227,7 @@ export function LeadCaptureSection() {
                   />
                 </div>
                 <div className="animate-slide-up" style={{ animationDelay: '0.1s' }}>
-                  <label className="block text-lg font-semibold mb-3">What do you want to achieve in the next 12 months?</label>
+                  <label className="block text-lg font-semibold mb-3">What do you want to achieve in the next 6 weeks?</label>
                   <textarea
                     value={formData.goal}
                     onChange={(e) => setFormData({ ...formData, goal: e.target.value })}
@@ -244,31 +239,6 @@ export function LeadCaptureSection() {
               </div>
             )}
 
-            {step === 4 && (
-              <div className="space-y-6 animate-fadeIn">
-                <div className="animate-slide-up">
-                  <label className="block text-lg font-semibold mb-4">Where are you in your journey?</label>
-                  <div className="space-y-3">
-                    {commitmentOptions.map((option, idx) => (
-                      <button
-                        key={option.value}
-                        onClick={() => setFormData({ ...formData, commitment_level: option.value })}
-                        className={`w-full p-5 rounded-2xl border-2 transition-all duration-300 text-left flex items-center gap-4 animate-slide-up transform hover:scale-102 active:scale-95 ${
-                          formData.commitment_level === option.value
-                            ? 'border-yellow-500 bg-yellow-500/10 shadow-[0_0_30px_rgba(218,165,32,0.3)]'
-                            : 'border-white/10 bg-white/5 hover:border-yellow-500/30 hover:bg-white/10'
-                        }`}
-                        style={{ animationDelay: `${idx * 0.1}s` }}
-                        type="button"
-                      >
-                        <span className="text-3xl transition-transform hover:scale-110">{option.emoji}</span>
-                        <span className="text-lg font-medium">{option.label}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
           </div>
 
           <div className="flex gap-4 mt-8">
