@@ -16,6 +16,7 @@ import CallingSection from './components/sections/CallingSection';
 import ShiftSectionV2 from './components/sections/ShiftSectionV2';
 import WeekJourneySection from './components/sections/WeekJourneySection';
 import BenefitsSection from './components/sections/BenefitsSection';
+import FAQSection from './components/sections/FAQSection';
 
 function App() {
   const [isVisible, setIsVisible] = useState(false);
@@ -288,6 +289,8 @@ function App() {
             </div>
           </div>
         </section>
+
+        <FAQSection />
 
         <div id="apply">
           <LeadCaptureSection />
